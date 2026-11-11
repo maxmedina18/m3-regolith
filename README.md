@@ -2,37 +2,39 @@
 
 Research software for analyzing Chandrayaan-1 Moon Mineralogy Mapper (M³) hyperspectral reflectance data, with an initial focus on reproducing and validating FeO estimation in the Apollo 17 region.
 
-## Current Research Objective
+## Start here
 
-The current objective is to establish a reproducible, physically defensible baseline before attempting mineralogical classification or machine-learning interpretation.
+- [Documentation and script index](docs/README.md): active extraction, comparison
+  scripts, experimental tools and historical records.
+- [Current architecture](docs/architecture.md), [methodology](docs/methodology.md)
+  and [roadmap](docs/roadmap.md).
+- [Apollo/ATLAS synchronization brief](docs/meetings/2026-11-11_repository_sync_brief.md).
 
-The working research chain is:
+## Current objective and status — November 2026
 
-**M³ orbital reflectance → verified data ingestion → quality diagnostics → location and observing-geometry recovery → spectral observables → FeO calibration reproduction → validation against reference chemistry → georeferenced maps → later mineralogical and machine-learning extensions → eventual ISRU assessment**
+The immediate research task is to connect trustworthy M³ orbital spectra with
+reviewed Apollo laboratory spectra, chemistry and maturity, then reproduce a
+clearly identified Lucey baseline. A reviewed Apollo dataset is not yet integrated
+here; ATLAS laboratory labels and simulated M³ bands require provenance review.
+The existing FeO prototype remains provisional, not validated lunar chemistry.
 
-The immediate target is reproduction of a published Apollo 17 FeO workflow using M³ Level 2 reflectance data.
+Real ENVI extraction already exists. `data_loading/` preserves source numeric
+precision and quality metadata; `stage1.py` exports RFL, LOC, OBS and elevation
+with provenance. The historical Float32 LOC conversion is not the current reader.
 
-At the current stage, generated FeO values are **provisional diagnostic outputs**, not validated iron-abundance measurements.
+Recorded evidence includes:
 
----
+- [Original versus advisor reader](results/extractor_comparison/README.md):
+  935 RFL and 110 OBS values exactly equal at 11 pixels, with historical LOC
+  precision differences and a separate 85-wavelength metadata comparison.
+- [Advisor backend/source validation](docs/validation/2026-10-12_stage1/README.md):
+  99/99 export-table hashes equal and 2,310/2,310 sampled source checks passed.
+- Separate local GDAL evidence is indexed in `docs/README.md`; its presence locally
+  is not a claim that it has been committed or published.
 
-## Current Status
-
-The repository currently includes:
-
-- real-data M³ reflectance loading and inspection
-- reproducible cube diagnostics
-- 750 nm and 950 nm reflectance extraction
-- a provisional implementation of the published FeO relation
-- explicit testing of angle/sign conventions
-- data-quality diagnostics
-- reproducible prototype outputs and run metadata
-- unit tests for the FeO prototype
-- earlier spectral-feature and GMM infrastructure retained for later experiments
-
-The current FeO implementation is intentionally treated as a **reproduction candidate rather than a validated abundance model**.
-
-Calibration transfer, angle convention, scene matching, geolocation, and comparison with reference chemistry remain active validation tasks.
+These historical runs were not repeated for the documentation cleanup. Remaining
+questions include NASAView numerical comparison and V01 RFL versus V02/V03 ancillary
+alignment. Reader agreement does not validate calibration or FeO predictions.
 
 ---
 
@@ -130,7 +132,7 @@ python -m pip install -e .
 For development and testing:
 
 ```bash
-python -m pip install pytest
+python -m pip install -e ".[dev]"
 python -m pytest -v
 ```
 
@@ -140,31 +142,23 @@ python -m pytest -v
 
 ```text
 m3-regolith/
-├── configs/
-│   └── original_calibration.json
-├── data/
-│   ├── manifests/
-│   ├── reference/
-│   └── raw/                  # ignored by Git
-├── docs/
-│   ├── architecture.md
-│   ├── methodology.md
-│   ├── roadmap.md
-│   └── research/
-│       ├── research_plan.md
-│       ├── equation_register.md
-│       ├── prototype_architecture.md
-│       ├── agent_operator_prompt.md
-│       └── M3_Feo_prototype_report_2026-09-18.pdf
-├── notebooks/
-├── results/
-│   └── 2026-09-18_feo_prototype/
-├── scripts/
-├── src/
-│   └── lunar_m3/
-│       └── feo.py
-└── tests/
-    └── test_feo_prototype.py
+├── configs/                       # Calibration and extraction configuration
+├── docs/                          # Start at docs/README.md
+│   ├── research/                  # Historical prototype research
+│   ├── validation/                # Preserved extraction evidence
+│   ├── meetings/                  # Dated research discussions
+│   └── archive/                   # Superseded planning documents
+├── results/                       # Dated numerical evidence and prototypes
+├── scripts/                       # See docs/README.md for roles
+├── src/lunar_m3/
+│   ├── data_loading/              # Active ENVI reader
+│   ├── stage1.py                  # Extraction and export entry point
+│   ├── feo.py                     # Provisional FeO prototype
+│   ├── preprocessing/            # Experimental spectral analysis
+│   ├── features/
+│   ├── models/
+│   └── dev/                       # Synthetic fixtures, not lunar observations
+└── tests/                         # Software and validation utilities
 ```
 
 ---
@@ -203,21 +197,21 @@ These outputs document the behavior of the provisional implementation and should
 
 ## Research Documentation
 
-Current research documentation is available under `docs/research/`.
+Start with [the documentation index](docs/README.md). `docs/research/` contains historical prototype research; its plans are not the current task list.
 
 Important files include:
 
 - `research_plan.md` — first-four-weeks research plan and validation gates
 - `equation_register.md` — equations, definitions, assumptions, and provenance
 - `prototype_architecture.md` — architecture of the provisional FeO workflow
-- `M3_Feo_prototype_report_2026-09-18.pdf` — documented prototype run and current findings
+- `M3_Feo_prototype_report_2026-09-18.pdf` — documented September prototype run and findings
 - `agent_operator_prompt.md` — proposed future automation/operator design
 
 Automation is not considered a substitute for the deterministic scientific pipeline and is deferred until the underlying reader, calibration, validation, and mapping workflow is established.
 
 ---
 
-## Earlier Spectroscopy Pipeline
+## Experimental Spectroscopy Pipeline
 
 Earlier development produced infrastructure for:
 
@@ -292,7 +286,7 @@ A reproducible run should preserve:
 
 The current prototype records diagnostic outputs and run metadata so calculations can be reproduced and audited.
 
-At the current development checkpoint, the integrated project test suite passes under Python 3.11.9.
+On 2026-11-11, `PYTHONPATH=src python3 -m pytest -q` passed all 62 tests under Python 3.11.9. These are software checks, not new source-data or chemistry validation.
 
 ---
 
@@ -308,16 +302,13 @@ Likewise, an FeO estimate alone is insufficient to establish construction-materi
 
 ## Near-Term Roadmap
 
-1. Independently verify M³ reading and data quality.
-2. Obtain and align the appropriate LOC/OBS products.
-3. Resolve the published FeO calibration implementation.
-4. Validate FeO estimates against appropriately matched reference chemistry.
-5. Generate a quality-masked, georeferenced FeO swath.
-6. Investigate additional spectral and mineralogical observables.
-7. Evaluate whether machine learning adds validated predictive value.
-8. Assess implications for lunar ISRU only after compositional validation.
+1. Close remaining extraction/alignment questions while preserving existing evidence.
+2. Agree on a reviewed, version-pinned Apollo chemistry/spectrum table with ATLAS.
+3. Plot Apollo and actual M³ spectra on the Lucey plane with explicit units and masks.
+4. Evaluate the named baseline against laboratory chemistry before orbital transfer.
+5. Develop interfaces and citizen-science tasks around reviewed data.
 
-See `docs/research/research_plan.md` for the detailed research plan.
+See [the current roadmap](docs/roadmap.md). Earlier prototype plans are historical.
 
 ---
 

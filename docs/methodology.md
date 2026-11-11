@@ -2,6 +2,15 @@
 
 This project focuses on interpretable, physically motivated analysis of reflectance spectra from NASA Moon Mineralogy Mapper (M³) data.
 
+## Scope and scientific status
+
+This document describes experimental spectral-feature analysis, not Stage-1 raw
+extraction or a validated FeO method. Raw extraction preserves source values.
+The Lucey plane requires absolute R750 and R950; do not substitute normalized,
+smoothed feature-pipeline values without explicitly defining a separate analysis.
+The FeO prototype uses a different calibration from the supplied 1995 elemental-Fe
+formula. Neither is validated on orbital chemistry by reader agreement alone.
+
 ## Wavelength conventions
 
 - Wavelengths are represented in **microns** (µm).
@@ -11,8 +20,11 @@ This project focuses on interpretable, physically motivated analysis of reflecta
 
 ### 1) Quality screening
 
-- Reject spectra with non-finite values.
-- Optionally reject pixels with negative reflectance or extremely low signal.
+- Exclude header-bad bands before feature calculations; pass NoData metadata explicitly.
+- Reject retained spectra containing nonfinite, NoData or negative values; reject
+  entirely nonpositive spectra and those with fewer than five retained bands.
+- Rejected pixels receive NaN features. Missing reflectances are not imputed.
+- `continuum_remove_linear` returns NaN results for nonfinite input reflectance.
 
 ### 2) Normalization
 
@@ -36,12 +48,15 @@ Key update:
 
 ### 5) Instrument join mitigation (~1.34 µm)
 
-M³ often exhibits an instrument join discontinuity around ~1.34 µm. This can distort band fitting and slope estimation.
+Instrument-join interpolation is **disabled by default**:
+`FeatureConfig.join_region_um = None`. A universal correction near 1.34 µm is
+not established by this repository's validation and must not be assumed necessary
+for every M³ product.
 
-The pipeline mitigates this by:
-- Identifying wavelengths in a configurable join window (default `1.325–1.355 µm`).
-- Replacing join samples via **linear interpolation** between the nearest samples outside the join.
-- Downweighting join wavelengths during slope fitting (default factor `0.2`).
+If explicitly enabled with a justified wavelength interval, the experimental
+routine interpolates across that interval and applies `join_downweight=0.2`
+during slope fitting. Record the interval and scientific justification. This
+transformation is never part of raw Stage-1 extraction.
 
 ## Features
 
@@ -60,7 +75,7 @@ Within each search window, the pipeline:
 4) Re-runs continuum removal using the detected edges.
 5) Measures band depth/center/area within the detected band interval.
 
-The detector ignores the instrument join interval during band detection.
+The detector excludes a configured join interval only when one is supplied.
 
 Implemented feature families:
 
@@ -75,7 +90,7 @@ Additional band geometry outputs (per pixel):
 
 ## Baseline modeling
 
-A first-pass classifier is trained on feature vectors.
+Generic classifier utilities can be trained on feature vectors; they do not establish Apollo chemistry labels or validated mineral classes.
 
 Supported models:
 - Logistic Regression (interpretable linear decision surface)

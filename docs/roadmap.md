@@ -1,31 +1,43 @@
-# Roadmap
+# Current research roadmap
 
-## Phase 1 (this scaffold)
+Updated 2026-11-11. Status and evidence: [documentation index](README.md).
+The [earlier scaffold roadmap](archive/roadmap_pre_2026-11-11.md) is historical.
 
-- Synthetic cube generation to enable end-to-end development.
-- Minimal `.npz` loader.
-- Preprocessing + feature extraction + baseline modeling + plots.
+## 1. Close extraction reliability gaps
 
-## Phase 2 (real M³ ingestion)
+Real ENVI ingestion, source-precision preservation, Stage-1 exports and numerical
+comparison infrastructure already exist. Preserve their historical evidence.
+Resolve V01 RFL versus V02/V03 ancillary association and geographic alignment;
+complete or explicitly document the remaining NASAView numerical comparison.
+Review local, untracked GDAL evidence for provenance and safe publication before
+claiming it is available on GitHub. No new full-scene export is required merely
+to reorganize this repository.
 
-- Implement M³ PDS product ingestion.
-- Store georeferencing metadata if available (projection, lat/lon grids).
-- Standardize reflectance units and bandpass definitions.
+## 2. Establish the Apollo data interface with ATLAS
 
-## Phase 3 (spectroscopy improvements)
+Agree on a version-pinned laboratory dataset and preserve specimen/fraction IDs,
+individual chemistry claims, units, citations, maturity and association scope.
+Review direct chemistry separately from parent-associated labels. Laboratory
+spectra transformed into M³ bands are not actual orbital observations.
 
-- Convex-hull continuum removal and uncertainty propagation.
-- Robust outlier handling and per-band quality masks.
-- Optional photometric corrections if applicable.
+## 3. Reproduce the Lucey comparison
 
-## Phase 4 (labels and scientific validation)
+Plot reviewed Apollo samples and separately identified actual M³ pixels on
+R750 versus R950/R750. Use absolute reflectance and document point interpolation
+versus band-response integration. Separate the 1995 elemental-Fe equation from
+later FeO calibrations and our existing provisional configuration. Export plotted
+values and provenance; evaluate against reviewed chemistry before orbital claims.
 
-- Literature-driven mineral classes and reference spectra.
-- Cross-region validation: test class stability across illumination/terrain.
-- Quantify feature sensitivity to smoothing and continuum choices.
+## 4. Evaluate transfer and optional models
 
-## Phase 5 (publication-quality outputs)
+Assess residuals versus maturity and material; split fitted models by Apollo
+parent. Resolve missing-band compatibility before applying ATLAS models requiring
+bands 1–74 to products with bad bands 1–2. Domain overlap and laboratory accuracy
+do not independently validate orbital chemistry.
 
-- Reproducible figure generation scripts.
-- Map outputs with consistent colorbars and metadata.
-- Structured experiment tracking (config files, saved artifacts).
+## 5. Interfaces and citizen science
+
+Prototype a reviewed chemistry-transcription or spectrum-QA pilot. A Streamlit
+viewer and public documentation remain future work; the optional GUI dependency
+does not constitute an implemented application. Preserve scientific quality masks,
+units and provenance in any interface.

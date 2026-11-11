@@ -1,3 +1,8 @@
+"""Experimental spectral proxies, not measured FeO or elemental Al.
+
+Historical filenames/CSV keys are retained for compatibility. No abundance
+calibration or Apollo chemistry validation is established by this report.
+"""
 from __future__ import annotations
 
 import argparse
@@ -24,7 +29,7 @@ class ProxyConfig:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description="Experimental spectral proxies; not measured FeO or elemental Al.")
     parser.add_argument(
         "--input",
         type=str,
@@ -60,14 +65,14 @@ def main() -> None:
         title="Fe proxy (band-depth based)",
         cmap="magma",
         output_path=out_dir / "fe_proxy_map.png",
-        cbar_label="Fe proxy",
+        cbar_label="Uncalibrated band-depth index",
     )
     plot_scalar_map(
         al_grid,
         title="Plagioclase/highlands proxy (" "NOT elemental Al)",
         cmap="viridis",
         output_path=out_dir / "al_proxy_map.png",
-        cbar_label="Al proxy",
+        cbar_label="Uncalibrated brightness/absorption index",
     )
 
     pixel_out = features[["x", "y", "brightness_ref", "bd_1um", "bd_2um", "bc_1um", "bc_2um"]].copy()
@@ -92,10 +97,10 @@ def _write_pdf_report(out_dir: Path, metrics: dict[str, object], fe: np.ndarray,
 
     with PdfPages(pdf_path) as pdf:
         fig = plt.figure(figsize=(8.5, 11))
-        fig.suptitle("Lunar M³ — Fe and Al-Proxy Report", fontsize=16)
+        fig.suptitle("Lunar M³ — Experimental Spectral Proxies", fontsize=16)
 
         text = (
-            "Notes:\n"
+            "Experimental indices, not measured FeO or elemental Al.\n"
             "- Fe proxy is computed from ~1 µm and ~2 µm band depths after linear continuum removal.\n"
             "- 'Al proxy' here is a plagioclase/highlands proxy (high brightness + weak Fe absorptions), "
             "not a direct elemental aluminum measurement.\n"
@@ -112,7 +117,7 @@ def _write_pdf_report(out_dir: Path, metrics: dict[str, object], fe: np.ndarray,
         fig, ax = plt.subplots(figsize=(8.5, 5))
         ax.hist(fe[np.isfinite(fe)], bins=60, alpha=0.8)
         ax.set_title("Fe proxy distribution")
-        ax.set_xlabel("Fe proxy")
+        ax.set_xlabel("Uncalibrated band-depth index")
         ax.set_ylabel("count")
         ax.grid(True, alpha=0.3)
         fig.tight_layout()
@@ -122,7 +127,7 @@ def _write_pdf_report(out_dir: Path, metrics: dict[str, object], fe: np.ndarray,
         fig, ax = plt.subplots(figsize=(8.5, 5))
         ax.hist(al[np.isfinite(al)], bins=60, alpha=0.8)
         ax.set_title("Al proxy distribution (plagioclase/highlands proxy)")
-        ax.set_xlabel("Al proxy")
+        ax.set_xlabel("Uncalibrated brightness/absorption index")
         ax.set_ylabel("count")
         ax.grid(True, alpha=0.3)
         fig.tight_layout()

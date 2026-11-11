@@ -1,6 +1,2 @@
-numpy>=2.0
-scipy>=1.11
-pandas>=2.0
-matplotlib>=3.8
-scikit-learn>=1.4
-python-dotenv>=1.0
+# Install from the dependency definitions in pyproject.toml.
+-e .
