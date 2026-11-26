@@ -1,0 +1,55 @@
+{
+  "repository": "zyskin/ATLAS",
+  "commit": "b1d6f395339595af23064746ac6c86f3a5c1ad16",
+  "retrieved_date": "2026-11-23",
+  "files": [
+    {
+      "file": "atlas_samples.csv",
+      "upstream_path": "atlas_samples.csv",
+      "url": "https://raw.githubusercontent.com/zyskin/ATLAS/b1d6f395339595af23064746ac6c86f3a5c1ad16/M3_RELAB_Atlas_Crosswalk_v1/atlas_samples.csv",
+      "bytes": 653096,
+      "sha256": "da304f0933db88036c0081d23e2f3bcdb04148519dbfb07d4cee229cbe5c700a",
+      "git_blob_sha1": "df197c9bf92ad506151d953e8484bb5970170979"
+    },
+    {
+      "file": "crosswalk.csv",
+      "upstream_path": "crosswalk_output_v2_2026-10-03/relab_atlas_crosswalk.csv",
+      "url": "https://raw.githubusercontent.com/zyskin/ATLAS/b1d6f395339595af23064746ac6c86f3a5c1ad16/M3_RELAB_Atlas_Crosswalk_v1/crosswalk_output_v2_2026-10-03/relab_atlas_crosswalk.csv",
+      "bytes": 780698,
+      "sha256": "b04d81aee71147b9abc989c052d6616c948f59c4fc1e12a7e3df8598b00adeff",
+      "git_blob_sha1": "c9e78f6e79a17b879d1f299defcb25faadb487ec"
+    },
+    {
+      "file": "spectrum_index.csv",
+      "upstream_path": "relab_raw_native_2026-10-04/relab_spectrum_index.csv",
+      "url": "https://raw.githubusercontent.com/zyskin/ATLAS/b1d6f395339595af23064746ac6c86f3a5c1ad16/M3_RELAB_Atlas_Crosswalk_v1/relab_raw_native_2026-10-04/relab_spectrum_index.csv",
+      "bytes": 1060086,
+      "sha256": "0d55c4a5c9a1de53e82bc2555d2e628cb1870d48b830f1744769bf0b01fa283d",
+      "git_blob_sha1": "f6bc7e781a39e89376c1912330b10c7978812e8f"
+    },
+    {
+      "file": "ground_truth.csv",
+      "upstream_path": "data/ml_combined_v2/m3_feo_isfeo_ground_truth_v2.csv",
+      "url": "https://raw.githubusercontent.com/zyskin/ATLAS/b1d6f395339595af23064746ac6c86f3a5c1ad16/M3_RELAB_Atlas_Crosswalk_v1/data/ml_combined_v2/m3_feo_isfeo_ground_truth_v2.csv",
+      "bytes": 2990780,
+      "sha256": "170924758f4ce363fbe22f821a4dcc101b5c4ab540d75b61acdf639baf8117d9",
+      "git_blob_sha1": "39278915d54ec6231b32143fdfb89c137a442676"
+    },
+    {
+      "file": "ground_truth_manifest.json",
+      "upstream_path": "data/ml_combined_v2/m3_feo_isfeo_ground_truth_v2_manifest.json",
+      "url": "https://raw.githubusercontent.com/zyskin/ATLAS/b1d6f395339595af23064746ac6c86f3a5c1ad16/M3_RELAB_Atlas_Crosswalk_v1/data/ml_combined_v2/m3_feo_isfeo_ground_truth_v2_manifest.json",
+      "bytes": 6660,
+      "sha256": "72888bd67d68fda50d493756c760f3a003d5e81e75d7a6bf03955cde375af1b6",
+      "git_blob_sha1": "acf68f04da4596e209d423eabbf983275d84b82b"
+    },
+    {
+      "file": "source_chemistry.csv",
+      "upstream_path": "data/source_extracts/source_chemistry_index.csv",
+      "url": "https://raw.githubusercontent.com/zyskin/ATLAS/b1d6f395339595af23064746ac6c86f3a5c1ad16/M3_RELAB_Atlas_Crosswalk_v1/data/source_extracts/source_chemistry_index.csv",
+      "bytes": 27218,
+      "sha256": "e8303eb8e769587fd462016de9c761cec3113eea243f3a3fef4133bb93283481",
+      "git_blob_sha1": "544199077eb4d507d9a60e81827a06d6e8ad3dce"
+    }
+  ]
+}

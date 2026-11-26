@@ -1,0 +1,281 @@
+{
+  "status": "PASS",
+  "sources": [
+    {
+      "file": "c1ls50.tab",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls50.tab",
+      "sha256": "7cc2780621917fd2d834f19a06c8a6bdc65f3dca0daaa6ea9eb0875a368d7b91",
+      "retrieved_utc": "2026-11-26T07:38:41.990563+00:00"
+    },
+    {
+      "file": "c1ls50.xml",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls50.xml",
+      "sha256": "aed5425c00bba222eb1930f9ef55db9c7f6d867a76bf62652c5cafafde6c76d1",
+      "retrieved_utc": "2026-11-26T07:38:41.990356+00:00"
+    },
+    {
+      "file": "c1ls54.tab",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls54.tab",
+      "sha256": "9e48279af8d16adaeba3fb45ea7290c7db92d03eb2a5d4fe05cb65832adc6abf",
+      "retrieved_utc": "2026-11-26T07:38:41.990447+00:00"
+    },
+    {
+      "file": "c1ls54.xml",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls54.xml",
+      "sha256": "d6df2bfce6ffcc17148ab59a1b90e4a9f218563a6eb33f7f27e17c3dddcc7398",
+      "retrieved_utc": "2026-11-26T07:38:41.989484+00:00"
+    },
+    {
+      "file": "c1ls59.tab",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls59.tab",
+      "sha256": "a9bec8cd9c54252ee580fb199f8d3b314077d3d7b774674a8c245e2c7c32ca9c",
+      "retrieved_utc": "2026-11-26T07:38:42.516434+00:00"
+    },
+    {
+      "file": "c1ls59.xml",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls59.xml",
+      "sha256": "548683084bb16f0f2bfe3bca4b44d5a48ef1458e6c9cf28f1bd495175c0cca3a",
+      "retrieved_utc": "2026-11-26T07:38:42.516208+00:00"
+    },
+    {
+      "file": "c1ls58.tab",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls58.tab",
+      "sha256": "87e325058346b9fce90666c2ded101156ea9f20bd9ac6ea4c2601e83aa43a980",
+      "retrieved_utc": "2026-11-26T07:38:42.516517+00:00"
+    },
+    {
+      "file": "c1ls58.xml",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls58.xml",
+      "sha256": "39910c604fe5b476e3e7df2f86bafd02c74b7708d21afd4298ab126e526a2b58",
+      "retrieved_utc": "2026-11-26T07:38:42.515907+00:00"
+    },
+    {
+      "file": "c1ls60.tab",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls60.tab",
+      "sha256": "721e1084bb541748efb02c66136297327784ab8c1316ff54dd20e97a3032af11",
+      "retrieved_utc": "2026-11-26T07:38:43.042869+00:00"
+    },
+    {
+      "file": "c1ls60.xml",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls60.xml",
+      "sha256": "7f1a08252da73abcb2f29ef6bf28a371925eb38cf2f7cf6eef24dd4c08671261",
+      "retrieved_utc": "2026-11-26T07:38:43.043808+00:00"
+    },
+    {
+      "file": "c1ls57.tab",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls57.tab",
+      "sha256": "4257482c6c1d1564595e2717c17adee654a12f4a67806397b350b58233b44f9c",
+      "retrieved_utc": "2026-11-26T07:38:43.043333+00:00"
+    },
+    {
+      "file": "c1ls57.xml",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls57.xml",
+      "sha256": "7e26acffe0a128abf28747eb2a7046355d3f10cc37b6c29788128219c2011422",
+      "retrieved_utc": "2026-11-26T07:38:43.043530+00:00"
+    },
+    {
+      "file": "c1ls55.tab",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls55.tab",
+      "sha256": "68342a313b9203ce63faeb8a230183428aa3426a5fd5d77f38e28aec3ad48e61",
+      "retrieved_utc": "2026-11-26T07:38:43.561461+00:00"
+    },
+    {
+      "file": "c1ls55.xml",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls55.xml",
+      "sha256": "375060672ac549253a183a880430c683e0d070263a71f9ce69ffb9186529404a",
+      "retrieved_utc": "2026-11-26T07:38:43.561370+00:00"
+    },
+    {
+      "file": "c1ls53.tab",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls53.tab",
+      "sha256": "7fea8d8ec6781304dfd8ef18e981214e8f579b58f2b226f60c832b4bf403d0b0",
+      "retrieved_utc": "2026-11-26T07:38:43.560907+00:00"
+    },
+    {
+      "file": "c1ls53.xml",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls53.xml",
+      "sha256": "c3db841e665de3b8cd3485296a7eaff7963815c2d479fb18e7a8a83c5b4ac086",
+      "retrieved_utc": "2026-11-26T07:38:43.561235+00:00"
+    },
+    {
+      "file": "c1ls56.tab",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls56.tab",
+      "sha256": "3ceede130ca0fefb09ca6d0df1b2d799c3e1f7993cb699dfec290e586ca483d0",
+      "retrieved_utc": "2026-11-26T07:38:44.081093+00:00"
+    },
+    {
+      "file": "c1ls56.xml",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls56.xml",
+      "sha256": "163896285da86f844576d31384f88f4f195bda3d77fceef7d95f4dc9bc9554e6",
+      "retrieved_utc": "2026-11-26T07:38:43.988528+00:00"
+    },
+    {
+      "file": "c1ls51.tab",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls51.tab",
+      "sha256": "2184bfbf6de1216368d1826a19974c83c1988bacb54e6cf38a76370a15a26f4e",
+      "retrieved_utc": "2026-11-26T07:38:43.988394+00:00"
+    },
+    {
+      "file": "c1ls51.xml",
+      "url": "https://pds-geosciences.wustl.edu/speclib/urn-nasa-pds-relab/data_reflectance/bdr2/c1ls51.xml",
+      "sha256": "887fb8036bae38cd070d9c9c4c2c24fdf4c8bea19195363dc45d3a5c39f7cad6",
+      "retrieved_utc": "2026-11-26T07:38:43.988544+00:00"
+    }
+  ],
+  "results": [
+    {
+      "measurement_id": "c1ls50",
+      "subject_id": "s_e2b953ba31ea91e4",
+      "pairs": 461,
+      "identity_match": true,
+      "source_hash_matches": {
+        "tab": true,
+        "xml": true
+      },
+      "max_wavelength_difference": 0.0,
+      "max_reflectance_difference": 0.0,
+      "max_renderer_difference": 0.0,
+      "max_prediction_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "measurement_id": "c1ls54",
+      "subject_id": "s_72b7cc3ec7ff89bc",
+      "pairs": 461,
+      "identity_match": true,
+      "source_hash_matches": {
+        "tab": true,
+        "xml": true
+      },
+      "max_wavelength_difference": 0.0,
+      "max_reflectance_difference": 0.0,
+      "max_renderer_difference": 0.0,
+      "max_prediction_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "measurement_id": "c1ls59",
+      "subject_id": "s_50945725a5f5bafa",
+      "pairs": 461,
+      "identity_match": true,
+      "source_hash_matches": {
+        "tab": true,
+        "xml": true
+      },
+      "max_wavelength_difference": 0.0,
+      "max_reflectance_difference": 0.0,
+      "max_renderer_difference": 0.0,
+      "max_prediction_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "measurement_id": "c1ls58",
+      "subject_id": "s_1a7c415ffa0161e3",
+      "pairs": 461,
+      "identity_match": true,
+      "source_hash_matches": {
+        "tab": true,
+        "xml": true
+      },
+      "max_wavelength_difference": 0.0,
+      "max_reflectance_difference": 0.0,
+      "max_renderer_difference": 0.0,
+      "max_prediction_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "measurement_id": "c1ls60",
+      "subject_id": "s_d101fc38098695f4",
+      "pairs": 461,
+      "identity_match": true,
+      "source_hash_matches": {
+        "tab": true,
+        "xml": true
+      },
+      "max_wavelength_difference": 0.0,
+      "max_reflectance_difference": 0.0,
+      "max_renderer_difference": 0.0,
+      "max_prediction_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "measurement_id": "c1ls57",
+      "subject_id": "s_e555193e01c8b022",
+      "pairs": 461,
+      "identity_match": true,
+      "source_hash_matches": {
+        "tab": true,
+        "xml": true
+      },
+      "max_wavelength_difference": 0.0,
+      "max_reflectance_difference": 0.0,
+      "max_renderer_difference": 0.0,
+      "max_prediction_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "measurement_id": "c1ls55",
+      "subject_id": "s_f5fb670cd11c5e09",
+      "pairs": 461,
+      "identity_match": true,
+      "source_hash_matches": {
+        "tab": true,
+        "xml": true
+      },
+      "max_wavelength_difference": 0.0,
+      "max_reflectance_difference": 0.0,
+      "max_renderer_difference": 0.0,
+      "max_prediction_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "measurement_id": "c1ls53",
+      "subject_id": "s_5e9f8a9aac224b11",
+      "pairs": 461,
+      "identity_match": true,
+      "source_hash_matches": {
+        "tab": true,
+        "xml": true
+      },
+      "max_wavelength_difference": 0.0,
+      "max_reflectance_difference": 0.0,
+      "max_renderer_difference": 0.0,
+      "max_prediction_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "measurement_id": "c1ls56",
+      "subject_id": "s_a1b8c7f80c539d3c",
+      "pairs": 461,
+      "identity_match": true,
+      "source_hash_matches": {
+        "tab": true,
+        "xml": true
+      },
+      "max_wavelength_difference": 0.0,
+      "max_reflectance_difference": 0.0,
+      "max_renderer_difference": 0.0,
+      "max_prediction_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "measurement_id": "c1ls51",
+      "subject_id": "s_318df8534434830a",
+      "pairs": 461,
+      "identity_match": true,
+      "source_hash_matches": {
+        "tab": true,
+        "xml": true
+      },
+      "max_wavelength_difference": 0.0,
+      "max_reflectance_difference": 0.0,
+      "max_renderer_difference": 0.0,
+      "max_prediction_difference": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "pairs": 4610,
+  "script_sha256": "5d0d34622103e22ede3151b77d8651a28a0377ee4b34e09ec26e6773f83c9e48",
+  "numpy": "2.4.4",
+  "matplotlib": "3.10.8"
+}

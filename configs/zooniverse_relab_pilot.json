@@ -1,0 +1,15 @@
+{
+  "source_commit": "b1d6f395339595af23064746ac6c86f3a5c1ad16",
+  "tier": "A_provisional_screened_candidates",
+  "selection": "one_per_parent_lexicographic_measurement_id",
+  "max_count": 10,
+  "geometry_degrees": [30, 0, 30],
+  "wavelength_limits_nm": [300, 2600],
+  "image_pixels": [1200, 720],
+  "dpi": 120,
+  "image_max_bytes": 600000,
+  "elemental_fe_thresholds": null,
+  "feo_equivalent_thresholds": null,
+  "project_id": "35904",
+  "workflow_id": "33410"
+}

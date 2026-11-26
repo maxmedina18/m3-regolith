@@ -54,3 +54,10 @@ external/advisor/*.py
 
 # Local-only validation artifacts
 /results/2026-10-12_extractor_comparison/
+
+# Generated RELAB subject batches and research-only answer metadata stay local.
+/results/zooniverse/
+/data/reference/atlas_2026-11-23/
+/data/reference/pds_relab_independent/
+/results/apollo_inventory/
+/results/lucey1995/
