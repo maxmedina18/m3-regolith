@@ -61,3 +61,7 @@ external/advisor/*.py
 /data/reference/pds_relab_independent/
 /results/apollo_inventory/
 /results/lucey1995/
+
+# Private volunteer exports and local feedback outputs
+*mapping-moon-iron-classifications*.csv
+/results/zooniverse_feedback/

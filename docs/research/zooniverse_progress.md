@@ -339,3 +339,107 @@ with missing certificates and pytest; TLS verification was never disabled.
 `git diff --check` and staged whitespace checks pass. The existing `main` branch
 and `origin/main` matched before the checkpoint commit. Unrelated local files
 remain untracked and unchanged. Bulk data and private research indexes are ignored.
+
+## Classification feedback checkpoint — first actual export
+
+Implemented local CSV processing only. No API integration, new graph generation,
+production expansion, independent PDS rerun, commit or push was performed.
+
+Input: `mapping-moon-iron-classifications.csv` in Downloads. It contains private
+volunteer identifiers/IP fields; neither the source nor its local preserved copy
+is intended for Git. The feedback output root is ignored, as is the named export.
+The complete raw file is preserved byte-for-byte alongside row-level dispositions.
+Do not force-add feedback outputs or publish voter hashes; hashes are not anonymization.
+
+Authoritative output: `results/zooniverse_feedback/first_export_v2/`.
+The initial `first_export/` attempt treated the export's ` UTC` timestamp suffix
+as malformed. It is superseded by v2; no source records were lost or rewritten.
+The timestamp parser now accepts both that actual format and ISO timestamps.
+
+### Actual findings
+
+- 15 original rows; workflow 33410, exact version string 12.15, task T0.
+- All 15 have explicit `live_project: false`; none are scientific votes.
+- Three rows concern demonstration subject 127431128, filename c1ls60.png.
+  This older image is not silently merged with the verified pilot's c1ls60 subject.
+- Twelve rows concern the ten verified pilot subjects. Two are repeat votes from
+  the same registered voter on the same subject; ten unique test votes remain.
+- All ten opaque IDs and image filenames join to the original subject index.
+  Original images pass their research-index SHA-256 checks. The join-audit table
+  preserves each mapping to measurement, Apollo parent and specimen.
+- Each pilot has one retained test vote. All ten scientific rows and all ten test
+  consensus rows are pending with the default minimum of three votes.
+
+### Decisions and scientific boundaries
+
+The defaults are **three unique voters** and **0.67 agreement**. These are adjustable
+operational pilot settings, not validated performance criteria or FeO concentration
+thresholds. Two votes out of three are below 0.67. Ties, insufficient votes and
+insufficient agreement remain pending. An explicit majority of 'Unable to determine'
+can yield uncertain; lack of consensus is not silently relabelled uncertain.
+
+The five workflow answers map literally to high, intermediate, low, uncertain and
+poor_quality. They are volunteer judgments, not measured chemistry. No concentration
+boundaries, Lucey coefficients, maturity assumptions or calibration values changed.
+
+Exact duplicate classification IDs count once. Conflicting records with the same
+ID are quarantined. Earliest complete classification per registered voter, subject
+and stream counts; later votes remain in the audit as duplicates. Anonymous records
+are held unresolved because IP addresses are not reliable individual identities.
+Malformed JSON, missing/unknown answers, incomplete rows and unknown live status
+are excluded with explicit dispositions. Explicit expert/gold records are test-only.
+Unflagged researcher activity in a future live export cannot be detected reliably
+without an additional researcher-supplied exclusion list.
+
+### Outputs and how to use them
+
+- `raw_classifications.csv`: untouched private original export.
+- `individual_classifications.csv`: every source row, join, stream and disposition.
+- `subject_join_audit.csv`: ten original metadata mappings and platform IDs.
+- `consensus_results.csv`: separate scientific/test rows for every pilot subject,
+  counts, agreement, category and pending reason.
+- `unresolved_subjects.csv`: pending rows needing more eligible classifications.
+- `classification_summary.json`: filters, counts, deduplication policy, thresholds,
+  input/index/code hashes and limitations.
+- `scientific/` and `test/`: separate graph-copy collections, each with high,
+  intermediate, low, uncertain, poor_quality and pending subfolders. Currently
+  only pending contains images. Source graphs remain unchanged. Empty category
+  folders are intentional, not a failed categorization.
+
+Demonstration records remain separately marked in the audit/raw file. No demo
+image was copied because it is outside the verified subject set. Graph copies
+are merely an organizational aid, not additional independent observations.
+
+Reprocessing always requires a fresh output directory; it never appends votes to
+prior results. Repeated processing of the same complete export produces identical
+consensus tables. For a later export, process its full records as a new run rather
+than concatenating existing consensus counts.
+
+### Commands and validation
+
+```bash
+PYTHONPATH=src python3 scripts/zooniverse/process_exports.py --classifications "$HOME/Downloads/mapping-moon-iron-classifications.csv" --output results/zooniverse_feedback/next_run --minimum-votes 3 --agreement 0.67
+PYTHONPATH=src MPLCONFIGDIR=/tmp/m3-zooniverse-mpl python3 -m pytest -q tests/test_zooniverse_feedback.py
+PYTHONPATH=src MPLCONFIGDIR=/tmp/m3-zooniverse-mpl python3 -m pytest -q
+ git diff --check
+```
+
+The default demonstration ID is 127431128; additional `--demo-subject-id` options
+can quarantine other known demonstration subjects. Workflow/version/task are fixed
+for this checkpoint to prevent accidental mixing with a changed experiment.
+
+New code: `src/lunar_m3/zooniverse/feedback.py` and
+`scripts/zooniverse/process_exports.py`. Tests: `tests/test_zooniverse_feedback.py`.
+The tests cover the actual timestamp format, exact workflow filters, malformed JSON,
+wrong tasks, image/identity disagreement, demonstration separation, repeated and
+conflicting records, unknown live status, anonymous identities, consensus/ties,
+copy organization, raw preservation, rerun determinism and overwrite refusal.
+
+Remaining: obtain an approved live-science protocol and sufficient distinct eligible
+votes before interpreting consensus. Do not promote this all-test export to chemical
+ground truth. Stop at this processing checkpoint; no upload, commit or push.
+
+Validation result: **108/108 repository tests passed**, including **19 new feedback
+regression cases**. `git diff --check` passed; Git ignore checks confirm the raw
+feedback copy is excluded. One existing joblib physical-core detection warning
+fell back to logical cores. No dependencies were installed.
