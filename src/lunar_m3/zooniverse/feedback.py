@@ -4,7 +4,7 @@ import hashlib
 import json
 import shutil
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 LABELS = {'High FeO candidate': 'high', 'Intermediate FeO candidate': 'intermediate',
@@ -39,7 +39,7 @@ def consensus(votes, minimum, fraction):
     return ranked[0][0], agreement, 'provisional_consensus'
 
 
-def classify_rows(rows, index, demo_ids):
+def classify_rows(rows, index, demo_ids, workflow_id='33410', workflow_version='12.15', task_id='T0'):
     """Keep every input row with an explicit processing disposition."""
     output = []
     signatures = defaultdict(set)
@@ -52,7 +52,7 @@ def classify_rows(rows, index, demo_ids):
                    metadata_match=False, disposition='', created_at=row.get('created_at', ''), voter_key='')
         output.append(rec)
         try:
-            if row['workflow_id'] != '33410' or row['workflow_version'] != '12.15':
+            if row['workflow_id'] != str(workflow_id) or row['workflow_version'] != str(workflow_version):
                 rec['disposition'] = 'other_workflow_or_version'; continue
             meta = json.loads(row['metadata']); annotations = json.loads(row['annotations'])
             subjects = json.loads(row['subject_data'])
@@ -78,13 +78,16 @@ def classify_rows(rows, index, demo_ids):
                 rec['disposition'] = 'unknown_live_status'; continue
             if row.get('gold_standard','').lower() in ('true','1') or row.get('expert','').lower() in ('true','1'):
                 rec['stream'] = 'test'
-            answers = [a['value'] for a in annotations if a.get('task') == 'T0']
+            answers = [a['value'] for a in annotations if a.get('task') == task_id]
             if len(answers) != 1 or answers[0] not in LABELS:
                 raise ValueError('Missing, duplicate or unsupported T0 answer')
             rec['category'] = LABELS[answers[0]]
             if not meta.get('finished_at'):
                 raise ValueError('Incomplete classification')
-            rec['created_at'] = datetime.fromisoformat(rec['created_at'].replace(' UTC', '+00:00').replace('Z', '+00:00')).isoformat()
+            stamp = datetime.fromisoformat(rec['created_at'].replace(' UTC', '+00:00').replace('Z', '+00:00'))
+            if stamp.tzinfo is None:
+                raise ValueError('Timestamp timezone required')
+            rec['created_at'] = stamp.astimezone(timezone.utc).isoformat()
             cid = rec['classification_id']
             if not cid or len(signatures[cid]) != 1:
                 rec['disposition'] = 'missing_or_conflicting_classification_id'; continue
@@ -107,7 +110,7 @@ def classify_rows(rows, index, demo_ids):
     return output
 
 
-def process(export, pilot, output, minimum=3, fraction=.67, demo_ids=('127431128',)):
+def process(export, pilot, output, minimum=3, fraction=.67, demo_ids=('127431128',), workflow_id='33410', workflow_version='12.15', task_id='T0'):
     if minimum < 1 or not .5 < fraction <= 1:
         raise ValueError('Minimum votes >=1 and agreement in (0.5, 1] required')
     export, pilot, output = map(Path, (export, pilot, output))
@@ -115,24 +118,31 @@ def process(export, pilot, output, minimum=3, fraction=.67, demo_ids=('127431128
         raise FileExistsError('Preserve prior processing runs; choose an unused output directory')
     index_rows = read_csv(pilot/'research_only/subject_index.csv')
     index = {r['subject_id']: r for r in index_rows}
-    if len(index) != len(index_rows) or len(index) != 10:
-        raise ValueError('Expected ten unique pilot records')
+    if len(index) != len(index_rows) or not index:
+        raise ValueError('Expected nonempty unique subject records')
     for sid, row in index.items():
         if row['image'] != sid+'.png':
             raise ValueError('Unsafe image name')
         if hashlib.sha256((pilot/'upload'/row['image']).read_bytes()).hexdigest() != row['image_sha256']:
             raise ValueError('Original image hash mismatch')
-    records = classify_rows(read_csv(export), index, set(demo_ids))
+    records = classify_rows(read_csv(export), index, set(demo_ids), workflow_id, workflow_version, task_id)
     output.mkdir(parents=True)
     shutil.copyfile(export, output/'raw_classifications.csv')
     save_csv(output/'individual_classifications.csv', records, list(records[0]) if records else
              ['source_row','classification_id','subject_id','stream','category','disposition'])
+    grouped = defaultdict(list)
+    subject_links = defaultdict(set)
+    for rec in records:
+        if rec["disposition"] == "accepted":
+            grouped[(rec["stream"], rec["subject_id"])].append(rec["category"])
+        if rec["metadata_match"]:
+            subject_links[rec["subject_id"]].add(rec["zooniverse_subject_id"])
     results = []
     for stream in ('scientific', 'test'):
         for bucket in (*LABELS.values(), 'pending'):
             (output/stream/bucket).mkdir(parents=True)
         for sid, row in index.items():
-            votes = [r['category'] for r in records if r['subject_id']==sid and r['stream']==stream and r['disposition']=='accepted']
+            votes = grouped[(stream, sid)]
             category, agreement, reason = consensus(votes, minimum, fraction)
             results.append(dict(stream=stream, subject_id=sid, measurement_id=row['measurement_id'],
                 apollo_parent=row['apollo_parent'], vote_count=len(votes), category=category,
@@ -144,12 +154,12 @@ def process(export, pilot, output, minimum=3, fraction=.67, demo_ids=('127431128
     matched = {r['subject_id'] for r in records if r['metadata_match']}
     links = [{'subject_id':sid,'measurement_id':r['measurement_id'],'apollo_parent':r['apollo_parent'],
               'specimen':r['specimen'],'image_sha256':r['image_sha256'],
-              'export_subject_ids':';'.join(sorted({v['zooniverse_subject_id'] for v in records if v['subject_id']==sid and v['metadata_match']})),
+              'export_subject_ids':';'.join(sorted(subject_links[sid])),
               'matched_in_export':sid in matched} for sid,r in index.items()]
     save_csv(output/'subject_join_audit.csv', links, list(links[0]))
-    summary = dict(raw_rows=len(records), workflow_id='33410',workflow_version='12.15',task='T0',
+    summary = dict(raw_rows=len(records), workflow_id=str(workflow_id),workflow_version=str(workflow_version),task=task_id,
         dispositions=dict(Counter(r['disposition'] for r in records)),streams=dict(Counter(r['stream'] for r in records)),
-        matched_pilot_subjects=len(matched),expected_pilot_subjects=10,all_ten_matched=len(matched)==10,
+        matched_pilot_subjects=len(matched),expected_pilot_subjects=len(index),all_subjects_matched=len(matched)==len(index),all_ten_matched=len(index)==10 and len(matched)==10,
         minimum_votes=minimum,agreement_threshold=fraction,demonstration_subject_ids=list(demo_ids),
         export_sha256=hashlib.sha256(export.read_bytes()).hexdigest(),
         subject_index_sha256=hashlib.sha256((pilot/'research_only/subject_index.csv').read_bytes()).hexdigest(),

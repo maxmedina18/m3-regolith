@@ -65,3 +65,4 @@ external/advisor/*.py
 # Private volunteer exports and local feedback outputs
 *mapping-moon-iron-classifications*.csv
 /results/zooniverse_feedback/
+/data/reference/relab_expanded/

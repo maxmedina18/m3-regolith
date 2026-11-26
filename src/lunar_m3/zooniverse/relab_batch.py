@@ -63,8 +63,8 @@ def unique(rows, key):
 def select_parents(rows, inventory, exclusions, count):
     """Select before looking at abundance; never fill a quota with duplicates."""
     unique(rows, 'measurement_id')
-    if count < 1 or count > 10:
-        raise ValueError('This checkpoint supports 1–10 subjects only')
+    if count < 1:
+        raise ValueError('Count must be positive')
     excluded = {row['measurement_id'] for row in exclusions}
     parents = {}
     for row in sorted(rows, key=lambda r: (r['apollo_parent'], r['measurement_id'])):
@@ -152,7 +152,7 @@ def validate_batch(out):
     unique(rows, '#subject_id')
     unique(rows, 'image')
     unique(list(index.values()), 'measurement_id')
-    unique(list(index.values()), 'apollo_parent')
+    # Exploratory batches may contain multiple measurements of a parent.
     if {r['#subject_id'] for r in rows} != set(index):
         raise ValueError('Manifest/index mismatch')
     allowed = {'manifest.csv'} | {r['image'] for r in rows}
@@ -179,7 +179,7 @@ def validate_batch(out):
             expected, name = entry.split('  ', 1)
             if sha(out / name) != expected:
                 raise ValueError(f'Output checksum mismatch: {name}')
-    return {'subjects': len(rows), 'unique_parents': len(index), 'manifest_validation': 'passed_offline',
+    return {'subjects': len(rows), 'unique_parents': len({r['apollo_parent'] for r in index.values()}), 'manifest_validation': 'passed_offline',
             'image_dimensions': config['image_pixels'], 'maximum_png_bytes': max(sizes),
             'live_upload': 'not_attempted'}
 
@@ -193,7 +193,7 @@ def build_batch(repo, out, config_path, count=10):
     if (config['tier'] != 'A_provisional_screened_candidates'
             or config['selection'] != 'one_per_parent_lexicographic_measurement_id'
             or config['geometry_degrees'] != [30, 0, 30]
-            or config['max_count'] != 10 or not 1 <= count <= 10):
+            or count < 1):
         raise ValueError('This checkpoint supports only the configured Tier-A ten-parent pilot')
     if config['elemental_fe_thresholds'] is not None or config['feo_equivalent_thresholds'] is not None:
         raise ValueError('Category assignment is deferred; thresholds must remain null')

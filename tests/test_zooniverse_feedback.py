@@ -46,12 +46,13 @@ def test_test_and_scientific_dedup_separate():
 def test_consensus(votes,n,threshold,expected):
  assert consensus(votes,n,threshold)[0]==expected
 
-def test_private_end_to_end_copies_and_repeatability(tmp_path):
+@pytest.mark.parametrize('size',[3,10,12])
+def test_private_end_to_end_copies_and_repeatability(tmp_path,size):
  import csv,hashlib
  from lunar_m3.zooniverse.feedback import process,save_csv
  pilot=tmp_path/'pilot';(pilot/'upload').mkdir(parents=True);(pilot/'research_only').mkdir()
  index=[];votes=[]
- for i in range(10):
+ for i in range(size):
   sid=f's_{i}';name=sid+'.png';data=b'synthetic test fixture only'
   (pilot/'upload'/name).write_bytes(data)
   index.append(dict(subject_id=sid,image=name,image_sha256=hashlib.sha256(data).hexdigest(),measurement_id=f'm{i}',apollo_parent=str(i),specimen=str(i)))
@@ -60,10 +61,25 @@ def test_private_end_to_end_copies_and_repeatability(tmp_path):
  source=tmp_path/'export.csv';save_csv(source,votes,list(votes[0]));before=source.read_bytes()
  a=tmp_path/'a';b=tmp_path/'b'
  summary=process(source,pilot,a,minimum=1)
- assert summary['all_ten_matched']
- assert len(list((a/'test/high').glob('*.png')))==10
- assert len(list((a/'scientific/pending').glob('*.png')))==10
+ assert summary['all_subjects_matched']
+ assert len(list((a/'test/high').glob('*.png')))==size
+ assert len(list((a/'scientific/pending').glob('*.png')))==size
  assert source.read_bytes()==before==(a/'raw_classifications.csv').read_bytes()
  process(source,pilot,b,minimum=1)
  assert (a/'consensus_results.csv').read_bytes()==(b/'consensus_results.csv').read_bytes()
  with pytest.raises(FileExistsError):process(source,pilot,a)
+
+def test_offsets_normalized_before_deduplication():
+ later=row('1',created='2026-11-26T07:00:00Z')
+ earlier=row('2',created='2026-11-26T08:00:00+02:00')
+ out=classify_rows([later,earlier],INDEX,set())
+ assert out[0]['disposition']=='duplicate_voter_subject'
+ assert out[1]['disposition']=='accepted'
+ assert out[1]['created_at']=='2026-11-26T06:00:00+00:00'
+
+def test_workflow_configuration_and_naive_time_rejection():
+ a=row();a.update(workflow_id='123',workflow_version='2.1')
+ a['annotations']=json.dumps([{'task':'NEW','value':'Low FeO candidate'}])
+ assert classify_rows([a],INDEX,set(),'123','2.1','NEW')[0]['disposition']=='accepted'
+ a['created_at']='2026-11-26T07:00:00'
+ assert classify_rows([a],INDEX,set(),'123','2.1','NEW')[0]['disposition']=='malformed_or_incomplete'

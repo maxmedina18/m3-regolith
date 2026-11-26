@@ -443,3 +443,171 @@ Validation result: **108/108 repository tests passed**, including **19 new feedb
 regression cases**. `git diff --check` passed; Git ignore checks confirm the raw
 feedback copy is excluded. One existing joblib physical-core detection warning
 fell back to logical cores. No dependencies were installed.
+
+## Phase III — expanded infrastructure (November 26, 2026)
+
+Starting commit: `26ae7698ba60c44c304337c7c35bbb1467210fb0`.
+This continuation authorizes expanded local processing, but no commit, push,
+Zooniverse API integration, live upload, publication or orbital transfer.
+
+### Population policy and implementation
+
+The original pilot remains unchanged. The existing entry point now accepts
+`--population pilot|screened|direct|exploratory`; `pilot` retains the original
+one-per-parent selection and defaults. The expanded path accepts distinct
+measurements of a shared parent, records parent IDs, and never promotes them to
+independent chemical assays. `screened` is restricted to the previous 13 candidates;
+`direct` requires an upstream direct claim; `exploratory` permits other linked
+spectra. Every retained row separately records its reference status.
+
+For this expansion, the chosen policy requires an Atlas-parent association,
+native wavelengths within 300–2600 nm covering 750/950, explicit nm units, a single
+supported spectral segment, finite/nonnegative reflectance, strictly increasing
+wavelengths, exact native target values, and the original Lucey supported domain.
+All 22 historical chemistry discrepancies remain excluded. Rocks and minerals may
+appear in the exploratory population; this does not establish applicability of a
+soil calibration to those materials. No calibration refitting or concentration
+thresholds were introduced. Negative model predictions are not clipped.
+
+`expanded.py` reuses the existing parser, equation and renderer. The retrieval cache
+stores original TAB/XML bytes, retrieval dates, URLs, SHA-256 and pinned Git blob
+checks. Downloads use bounded concurrency, retries and partial-file replacement.
+Interrupted runs reuse completed verified source files; corrupted caches fail
+rather than silently substituting data. Failure records persist separately.
+Independent PDS files are retrieved from the archive's directory listings, parsed
+with whitespace-separated declared records and compared to every native pair.
+Absent/ambiguous PDS locations and numerical or identity disagreements exclude a
+measurement from this verified batch. Failed eligibility is not a fabricated model
+prediction. All available source files remain in the private cache.
+
+Graphs retain the white background, blue absolute-reflectance curve, nanometres,
+750/950 markers, opaque IDs and 1200×720 dimensions. Each batch uses a common
+reflectance scale with headroom; larger diverse batches can have a different
+upper limit from the original pilot. Nothing is normalized or smoothed. Every
+render checks its plotted arrays against native data, and every upload PNG is
+checked for dimensions, size, hash and manifest membership. Contact sheets are
+research-only. CSVs retain material, specimen, parent, source geometry, collection
+text, grain fields, chemistry scope and conditional predictions. Source XML retains
+native grain units; these must be consulted when interpreting grain fields.
+
+### Scalable feedback
+
+Workflow ID/version/task are configurable with the old defaults preserved.
+Demonstration exclusions can be replaced or disabled explicitly with
+`--no-demo-exclusions`. UTC normalization precedes chronological deduplication;
+naive timestamps are rejected. Vote aggregation and subject-link lookup use grouped
+indexes instead of scanning all classifications for each subject. The ten-subject
+restriction is removed. Test/scientific streams, private raw preservation, missing
+identity handling and configurable vote/agreement thresholds remain intact.
+
+### Commands
+
+```bash
+PYTHONPATH=src MPLCONFIGDIR=/tmp/m3-zooniverse-mpl python3 scripts/zooniverse/build_batch.py --population exploratory --count 100 --workers 8 --output results/zooniverse/2026-11-26_expanded_100
+PYTHONPATH=src MPLCONFIGDIR=/tmp/m3-zooniverse-mpl python3 scripts/zooniverse/build_batch.py --validate-only --output results/zooniverse/2026-11-26_expanded_100
+PYTHONPATH=src MPLCONFIGDIR=/tmp/m3-zooniverse-mpl python3 scripts/zooniverse/build_batch.py --population exploratory --count 1000 --workers 8 --output results/zooniverse/2026-11-26_expanded_1000
+PYTHONPATH=src MPLCONFIGDIR=/tmp/m3-zooniverse-mpl python3 -m pytest -q
+```
+
+Use a fresh output directory for any future regeneration. Cache location:
+`data/reference/relab_expanded/`, ignored by Git. The pinned inventory has 1,437
+measurements; these rules yield 956 catalog candidates before native/PDS checks.
+A target of 1,000 or 10,000 is a requested ceiling, never permission to duplicate
+measurements or weaken eligibility. More sources or an explicitly reviewed
+population policy would be needed to approach 10,000 unique eligible measurements.
+
+The first 100 run passed independent verification for 45,387 native pairs across
+36 parents: 53 unconsolidated mixtures, 38 rocks, 9 minerals. Maximum numerical
+difference is zero. Runtime was 60.94 seconds; output size before the report was
+7,686,439 bytes. Full material/geometry breakdown and source evidence are in each
+batch's `provenance/report.json` and `provenance/sources.json`.
+A provenance-only edit occurred during that first run; its loaded source snapshot
+and an explicit execution note are preserved in its provenance folder. The
+1,000-target run starts from the completed source version.
+
+Validation so far: 115 tests passed, including configurable workflows, UTC offset
+ordering, 3/10/12-subject feedback fixtures, cached-source corruption detection,
+retry failures and selection beyond ten parents. The existing joblib physical-core
+warning falls back to logical cores. Final expanded-run results follow below.
+
+### Completed expanded-run results
+
+The 1,000-target run completed with **949 unique measurement graphs from 118
+parents**, rather than filling the quota artificially. All **344,737 native
+wavelength/reflectance pairs** match independently retrieved PDS measurements
+exactly; maximum difference is **0**. All **1,898 accepted TAB/XML source files**
+are byte-identical between PDS and the pinned ATLAS copies. Source fidelity does
+not establish independently measured FeO labels or applicability of the Lucey
+calibration to every material.
+
+| Material | Measurements |
+|---|---:|
+| Unconsolidated Mixture | 630 |
+| Rock | 283 |
+| Mineral | 33 |
+| Amorphous | 3 |
+
+There are **32 geometry combinations**; 691 spectra have 30/0/30-degree geometry.
+All stored incidence/emission values were checked against native XML with zero
+mismatches. Full geometry counts are in the batch report. Reference-status counts:
+13 previously screened candidates, 57 additional direct-claim review candidates,
+and 879 exploratory non-reference measurements. These are separate scientific
+populations even though the same graph renderer can display all of them.
+
+The unchanged model produces **32 negative elemental-Fe predictions** in this
+expanded set. They remain in the private index as diagnostic outputs. No clipping,
+refitting or abundance-category labeling was applied. This reinforces that this
+is an exploratory dataset, not a validated chemical map or gold-standard task.
+
+The 1,437-record inventory was reduced by: 395 records outside the chosen comparable
+wavelength window, 64 without an Atlas-parent association, the 22 preserved chemistry
+exclusions, and seven strict inventory/specimen-name mismatches. The last seven are
+`c1ls12`, `c2ls12`, `rc1ls12`, `rsc1ls12`, `s1ls12`, `s2ls12`, `sc1ls12`: the XML
+contains two spaces before "pyroxene separate" where the inventory has one.
+This is a literal string mismatch, not evidence of seven different physical samples.
+A reviewed whitespace-normalization policy could admit these later, but this run
+did not silently alter its identity rule. No eligible spectra were duplicated.
+
+Runtime: **607.74 seconds**. Generated output storage before the report and later
+context notes: **66,416,489 bytes**. The maximum volunteer PNG is **55,241 bytes**;
+all 949 PNGs are 1200×720. There are 48 research contact sheets. Representative
+first-pilot and final-expanded sheets were visually inspected. All image/manifest
+membership, checksum, dimension and output-integrity checks passed. Numerical
+checks cover every plotted native point, not merely representative screenshots.
+The 100-subject run is a subset of the 949 run; they are not 1,049 unique spectra.
+
+Completed output roots:
+
+- `results/zooniverse/2026-11-26_expanded_100/`
+- `results/zooniverse/2026-11-26_expanded_1000/` (actual count: 949)
+
+Each root has a README, upload manifest/PNGs, research index (including continuous
+predictions), native spectra, chemistry associations, eligibility ledger, paginated
+contact sheets, source provenance, checksum manifest and report. Supplemental runtime
+context records the exact commands, software versions and inventory hash.
+All raw/cache and generated subject data remain ignored by Git.
+
+To recheck the completed larger package without downloading or rendering:
+
+```bash
+PYTHONPATH=src MPLCONFIGDIR=/tmp/m3-zooniverse-mpl python3 scripts/zooniverse/build_batch.py --validate-only --output results/zooniverse/2026-11-26_expanded_1000
+```
+
+For a **future actual export** from this batch, use the corresponding index, not
+the old ten-subject index. Example (replace the private export filename):
+
+```bash
+PYTHONPATH=src python3 scripts/zooniverse/process_exports.py --classifications "$HOME/Downloads/future-export.csv" --pilot results/zooniverse/2026-11-26_expanded_1000 --output results/zooniverse_feedback/future_expanded_export --workflow-id 33410 --workflow-version 12.15 --task-id T0 --minimum-votes 3 --agreement 0.67
+```
+
+Do not run that example against an invented export or treat these unuploaded graphs
+as already classified. Adjust workflow settings only to match the actual export.
+Further work requires scientific review of identity normalization, chemical reporting
+basis, materials, geometry, reference examples, thresholds and parent-grouped
+training/evaluation. The infrastructure accepts larger requested counts, but this
+inventory and eligibility policy cannot supply 1,000–10,000 unique eligible records.
+No API uploader, public project, lunar atlas or orbital transfer was implemented.
+
+Final checkpoint: **115 regression tests passed** and `git diff --check` passed.
+No dependency installation, commit or push. Original ten-subject data, historical
+PDS evidence and raw volunteer exports were not modified.
